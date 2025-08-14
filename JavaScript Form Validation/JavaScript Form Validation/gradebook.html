@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Grade Book</title>
+  <style>
+    span {
+      color: red;
+      font-size: 0.9em;
+      margin-left: 10px;
+    }
+    input {
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Grade Book</h1>
+
+  <label>First Name:</label>
+  <input type="text" id="firstName">
+  <span id="firstNameError"></span><br>
+
+  <label>Last Name:</label>
+  <input type="text" id="lastName">
+  <span id="lastNameError"></span><br>
+
+  <label>Mark 1:</label>
+  <input type="number" id="mark1">
+  <span id="mark1Error"></span><br>
+
+  <label>Mark 2:</label>
+  <input type="number" id="mark2">
+  <span id="mark2Error"></span><br>
+
+  <label>Mark 3:</label>
+  <input type="number" id="mark3">
+  <span id="mark3Error"></span><br>
+
+  <button onclick="validateTxt()">Validate</button>
+  <button onclick="printResult()">Print Result</button>
+  <button onclick="resetForm()">Reset</button>
+
+  <p id="result"></p>
+
+  <script>
+    function validateTxt() {
+      let isValid = true;
+
+      let firstName = document.getElementById("firstName").value.trim();
+      let lastName = document.getElementById("lastName").value.trim();
+      let mark1 = document.getElementById("mark1").value;
+      let mark2 = document.getElementById("mark2").value;
+      let mark3 = document.getElementById("mark3").value;
+
+      document.getElementById("firstNameError").innerText = "";
+      document.getElementById("lastNameError").innerText = "";
+      document.getElementById("mark1Error").innerText = "";
+      document.getElementById("mark2Error").innerText = "";
+      document.getElementById("mark3Error").innerText = "";
+
+      if (firstName === "") {
+        document.getElementById("firstNameError").innerText = "First name required";
+        isValid = false;
+      }
+
+      if (lastName === "") {
+        document.getElementById("lastNameError").innerText = "Last name required";
+        isValid = false;
+      }
+
+      if (mark1 === "" || mark1 < 0 || mark1 > 100) {
+        document.getElementById("mark1Error").innerText = "Enter mark between 0 and 100";
+        isValid = false;
+      }
+
+      if (mark2 === "" || mark2 < 0 || mark2 > 100) {
+        document.getElementById("mark2Error").innerText = "Enter mark between 0 and 100";
+        isValid = false;
+      }
+
+      if (mark3 === "" || mark3 < 0 || mark3 > 100) {
+        document.getElementById("mark3Error").innerText = "Enter mark between 0 and 100";
+        isValid = false;
+      }
+
+      return isValid;
+    }
+
+    function printResult() {
+      if (!validateTxt()) {
+        document.getElementById("result").innerText = "";
+        return;
+      }
+
+      let firstName = document.getElementById("firstName").value.trim();
+      let lastName = document.getElementById("lastName").value.trim();
+      let mark1 = parseFloat(document.getElementById("mark1").value);
+      let mark2 = parseFloat(document.getElementById("mark2").value);
+      let mark3 = parseFloat(document.getElementById("mark3").value);
+
+      let average = (mark1 + mark2 + mark3) / 3;
+      let grade = "";
+
+      if (average >= 90) {
+        grade = "Awesome";
+      } else if (average >= 80) {
+        grade = "Very good";
+      } else if (average >= 50) {
+        grade = "OK";
+      } else {
+        grade = "Fail";
+      }
+
+      document.getElementById("result").innerText =
+        firstName + " " + lastName + " - Grade: " + grade + " (Average: " + average.toFixed(2) + ")";
+    }
+
+    function resetForm() {
+     
+      document.getElementById("firstName").value = "";
+      document.getElementById("lastName").value = "";
+      document.getElementById("mark1").value = "";
+      document.getElementById("mark2").value = "";
+      document.getElementById("mark3").value = "";
+
+   
+      document.getElementById("firstNameError").innerText = "";
+      document.getElementById("lastNameError").innerText = "";
+      document.getElementById("mark1Error").innerText = "";
+      document.getElementById("mark2Error").innerText = "";
+      document.getElementById("mark3Error").innerText = "";
+
+   
+      document.getElementById("result").innerText = "";
+    }
+  </script>
+</body>
+</html>

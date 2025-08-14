@@ -1,0 +1,223 @@
+/* General Background */
+html {
+  background-image: url(../images/bats.gif);
+  background-repeat: repeat;
+}
+
+body {
+  font-family: sans-serif;
+  width: 800px;
+  background-color: white;
+  border: 3px solid black;
+  box-shadow: 5px 5px 5px black;
+  margin: auto;
+}
+
+/* Header Styling */
+header {
+  align-items: center;
+  padding: 10px 0;
+  background: linear-gradient(45deg, white, orange 50%, black);
+  border-bottom: 3px solid black;
+}
+
+header img {
+  float: left;
+  margin: 20px 5px 0 20px;
+  width: 120px;
+  height: auto;
+}
+
+header h1,
+header h2 {
+  text-indent: 20px;
+}
+
+header h1 {
+  color: black;
+  font-style: italic;
+  text-shadow: 2px 2px black;
+  font-size: 36px;
+}
+
+h2 {
+  font-size: 24px;
+}
+
+h3 {
+  font-size: 16px;
+}
+
+/* Navigation Bar */
+nav {
+  width: 100%;
+  background-color: black;
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+nav li {
+  flex: 1;
+  text-align: center;
+}
+
+nav li a {
+  display: block;
+  padding: 10px;
+  text-decoration: none;
+  color: white;
+  background-color: black;
+}
+
+nav a.current {
+  color: orange;
+}
+
+nav a:hover {
+  background-color: gray;
+  color: white;
+}
+
+/* 2-column layout */
+.content-container {
+  display: flex;
+  align-items: flex-start;
+}
+
+/* Sidebar */
+aside {
+  width: 160px;
+  padding: 20px 10px;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.sidebar {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar li {
+  margin-bottom: 10px;
+}
+
+.sidebar a {
+  display: block;
+  padding: 10px;
+  background-color: orange;
+  color: black;
+  text-decoration: none;
+  font-weight: bold;
+  border: 2px solid black;
+  text-align: center;
+}
+
+.sidebar a:hover {
+  background-color: #ffcc66;
+  color: black;
+}
+
+/* Main content */
+main {
+  padding: 20px;
+  flex-grow: 1;
+  box-sizing: border-box;
+}
+
+main h1::first-letter {
+  font-size: 50px;
+}
+
+.navlink a:link,
+.navlink a:visited {
+  color: orange;
+  font-weight: bold;
+}
+
+.navlink a:focus,
+.navlink a:hover {
+  color: green;
+}
+
+li {
+  padding-bottom: 10px;
+}
+
+/* Footer */
+footer {
+  font-size: 12px;
+  padding: 20px;
+  text-align: center;
+  border-top: 3px solid black;
+  background: linear-gradient(45deg, black, orange 50%, white);
+}
+
+/* Table Styling */
+table {
+  border-collapse: collapse; /* No spacing between cells */
+  width: auto;
+  table-layout: auto;
+}
+
+th {
+  text-align: left;
+}
+
+th, td {
+  padding: 3px 20px;
+}
+
+thead {
+  color: grey;
+}
+
+caption {
+  font-size: 24px;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+/* Category cells like "Props", "Costumes" */
+td[rowspan] {
+  font-weight: bold;
+  vertical-align: top;
+}
+
+/* Apply background color to the 3rd column using a pseudo-class */
+td:last-child {
+  background-color: #F5DEB3;
+  text-align: right;
+  padding-right: 5px;
+  padding-left: 0px;
+}
+
+/* Responsive Design */
+@media (max-width: 800px) {
+  body {
+    background-image: none;
+    border: none;
+    font-size: 0.5em;
+  }
+}
+
+@media (max-width: 479px) {
+  header h1, header h2 {
+    font-size: 1.2em;
+  }
+
+  section h1:first-of-type,
+  section h2:first-of-type,
+  section h3:first-of-type,
+  section h4:first-of-type,
+  section h5:first-of-type,
+  section h6:first-of-type {
+    font-size: 1em;
+  }
+}

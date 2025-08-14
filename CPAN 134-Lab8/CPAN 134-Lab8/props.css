@@ -1,0 +1,205 @@
+/* General Background and Grid Layout */
+html {
+  background-image: url(../images/bats.gif);
+  background-repeat: repeat;
+}
+
+body {
+  display: grid;
+  grid-template-areas:
+    "header header"
+    "nav nav"
+    "sidebar section"
+    "footer footer";
+  grid-template-columns: 160px 1fr;
+  gap: 10px;
+  width: 800px;
+  margin: auto;
+  font-family: sans-serif;
+  background-color: white;
+  border: 3px solid black;
+  box-shadow: 5px 5px 5px black;
+}
+
+/* Allow grid areas to apply to internal layout */
+.content-container {
+  display: contents;
+}
+
+/* Assign grid areas */
+header { grid-area: header; }
+nav { grid-area: nav; }
+aside { grid-area: sidebar; }
+main, section { grid-area: section; }
+footer { grid-area: footer; }
+
+/* Header Styling */
+header {
+  align-items: center;
+  padding: 10px 0;
+  background: linear-gradient(45deg, white, orange 50%, black);
+  border-bottom: 3px solid black;
+}
+
+header img {
+  float: left;
+  margin: 20px 5px 0 20px;
+  width: 120px;
+  height: auto;
+}
+
+header h1,
+header h2 {
+  text-indent: 20px;
+}
+
+header h1 {
+  color: black;
+  font-style: italic;
+  text-shadow: 2px 2px black;
+  font-size: 36px;
+}
+
+h2 {
+  font-size: 24px;
+}
+
+h3 {
+  font-size: 16px;
+}
+
+/* Navigation Bar */
+nav {
+  width: 100%;
+  background-color: black;
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+nav li {
+  flex: 1;
+  text-align: center;
+}
+
+nav li a {
+  display: block;
+  padding: 10px;
+  text-decoration: none;
+  color: white;
+  background-color: black;
+}
+
+nav a.current {
+  color: orange;
+}
+
+nav a:hover {
+  background-color: gray;
+  color: white;
+}
+
+/* Sidebar */
+aside {
+  width: 160px;
+  padding: 20px 10px;
+  box-sizing: border-box;
+  /* flex-shrink: 0;  -- no longer needed with grid */
+}
+
+.sidebar {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar li {
+  margin-bottom: 10px;
+}
+
+.sidebar a {
+  display: block;
+  padding: 10px;
+  background-color: orange;
+  color: black;
+  text-decoration: none;
+  font-weight: bold;
+  border: 2px solid black;
+  text-align: center;
+}
+
+.sidebar a:hover {
+  background-color: #ffcc66;
+  color: black;
+}
+
+/* Main content */
+main {
+  padding: 20px;
+  box-sizing: border-box;
+  /* flex-grow: 1; -- no longer needed with grid */
+}
+
+main h1::first-letter {
+  font-size: 50px;
+}
+
+/* Navlink Styles */
+.navlink a:link,
+.navlink a:visited {
+  color: orange;
+  font-weight: bold;
+}
+
+.navlink a:focus,
+.navlink a:hover {
+  color: green;
+}
+
+a {
+  text-decoration: none;
+}
+
+li {
+  padding-bottom: 10px;
+}
+
+/* Footer */
+footer {
+  font-size: 12px;
+  padding: 20px;
+  text-align: center;
+  border-top: 3px solid black;
+  background: linear-gradient(45deg, black, orange 50%, white);
+}
+
+/* Responsive Design */
+@media (max-width: 800px) {
+  body {
+    display: block; /* fallback for smaller screens */
+    background-image: none;
+    border: none;
+    font-size: 0.5em;
+    width: 100%;
+  }
+}
+
+@media (max-width: 479px) {
+  header h1,
+  header h2 {
+    font-size: 1.2em;
+  }
+
+  section h1:first-of-type,
+  section h2:first-of-type,
+  section h3:first-of-type,
+  section h4:first-of-type,
+  section h5:first-of-type,
+  section h6:first-of-type {
+    font-size: 1em;
+  }
+}
